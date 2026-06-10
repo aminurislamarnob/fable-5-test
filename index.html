@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+<meta name="description" content="Tiny Racers — a happy, no-lose car racing game for toddlers." />
+<title>Tiny Racers 🏁</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='80' font-size='80'>🏎️</text></svg>" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+
+<!-- ======== TITLE SCREEN ======== -->
+<section id="screen-title" class="screen active">
+  <div class="sky-deco" aria-hidden="true">
+    <span class="cloud c1">☁️</span><span class="cloud c2">☁️</span>
+    <span class="cloud c3">☁️</span><span class="sun">🌞</span>
+  </div>
+  <h1 class="logo">
+    <span class="logo-car">🏎️</span>
+    <span class="logo-text">Tiny<br/>Racers</span>
+  </h1>
+  <button id="btn-play" class="btn btn-huge btn-green wiggle">
+    <span class="btn-icon">▶</span> PLAY
+  </button>
+  <button id="btn-mute-title" class="btn btn-round btn-corner" aria-label="Sound on or off">🔊</button>
+  <p class="grown-up-note">Made for little drivers · no losing, only fun ⭐</p>
+</section>
+
+<!-- ======== GARAGE (car + track picker) ======== -->
+<section id="screen-garage" class="screen">
+  <h2 class="garage-title">Pick your car!</h2>
+  <div id="car-grid" class="car-grid"></div>
+  <h2 class="garage-title">Where do we race?</h2>
+  <div id="track-row" class="track-row"></div>
+  <div class="garage-actions">
+    <button id="btn-back" class="btn btn-round" aria-label="Back">⬅️</button>
+    <button id="btn-go" class="btn btn-huge btn-orange wiggle">GO! 🏁</button>
+  </div>
+</section>
+
+<!-- ======== GAME SCREEN ======== -->
+<section id="screen-game" class="screen">
+  <div id="game-wrap">
+    <canvas id="game-canvas"></canvas>
+
+    <!-- HUD -->
+    <div id="hud">
+      <div id="progress-track">
+        <div id="progress-fill"></div>
+        <span id="progress-car">🏎️</span>
+        <span id="progress-flag">🏁</span>
+      </div>
+      <div id="star-counter"><span class="star-icon">⭐</span><span id="star-count">0</span></div>
+      <div class="hud-buttons">
+        <button id="btn-mute-game" class="btn btn-round btn-small" aria-label="Sound on or off">🔊</button>
+        <button id="btn-pause" class="btn btn-round btn-small" aria-label="Pause">⏸️</button>
+      </div>
+    </div>
+
+    <!-- Countdown -->
+    <div id="countdown" class="hidden"><span id="countdown-num">3</span></div>
+
+    <!-- Touch controls -->
+    <div id="controls">
+      <button id="btn-left"  class="btn ctrl-btn" aria-label="Move left">⬅️</button>
+      <button id="btn-boost" class="btn ctrl-btn boost" aria-label="Zoom faster">🚀</button>
+      <button id="btn-right" class="btn ctrl-btn" aria-label="Move right">➡️</button>
+    </div>
+
+    <!-- Pause overlay -->
+    <div id="pause-overlay" class="overlay hidden">
+      <div class="overlay-card">
+        <h2>Taking a break 💤</h2>
+        <button id="btn-resume" class="btn btn-huge btn-green">▶ Keep racing</button>
+        <button id="btn-quit" class="btn btn-big btn-blue">🏠 Home</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ======== CELEBRATION ======== -->
+<section id="screen-celebrate" class="screen">
+  <div id="confetti-box" aria-hidden="true"></div>
+  <div class="celebrate-card">
+    <div class="trophy bounce">🏆</div>
+    <h2 id="celebrate-title">You did it!</h2>
+    <div id="celebrate-stars" class="celebrate-stars"></div>
+    <p id="celebrate-count" class="celebrate-count"></p>
+    <button id="btn-again" class="btn btn-huge btn-green wiggle">🔁 Race again!</button>
+    <button id="btn-garage" class="btn btn-big btn-blue">🚗 New car</button>
+  </div>
+</section>
+
+<script src="js/audio.js"></script>
+<script src="js/game.js"></script>
+<script src="js/main.js"></script>
+</body>
+</html>
